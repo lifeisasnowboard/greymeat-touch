@@ -1,39 +1,39 @@
 name: Deploy Greymeat touch web
 on:
-push:
-branches: [main]
-workflow_dispatch:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
-contents: read
-pages: write
-id-token: write
+  contents: read
+  pages: write
+  id-token: write
 concurrency:
-group: pages
-cancel-in-progress: false
+  group: pages
+  cancel-in-progress: false
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- name: Assemble site
-run: |
-set -e
-git clone --depth 1 https://github.com/Nawsif/greymeatrip.git /tmp/rip
-mkdir -p _site
-cp index.html touch.js touch.css _site/
-cp -R /tmp/rip/Build _site/Build
-cp -R /tmp/rip/TemplateData _site/TemplateData
-touch _site/.nojekyll
-du -sh _site
-- uses: actions/upload-pages-artifact@v3
-with:
-path: _site
-deploy:
-needs: build
-runs-on: ubuntu-latest
-environment:
-name: github-pages
-url: ${{ steps.deployment.outputs.page_url }}
-steps:
-- id: deployment
-uses: actions/deploy-pages@v4
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/Nawsif/greymeatrip.git /tmp/rip
+          mkdir -p _site
+          cp index.html touch.js touch.css _site/
+          cp -R /tmp/rip/Build _site/Build
+          cp -R /tmp/rip/TemplateData _site/TemplateData
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
