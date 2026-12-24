@@ -1,0 +1,82 @@
+/* on-screen controls for Greymeat WebGL */
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#touch-root {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: none;
+}
+#touch-root * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+#look-zone {
+  position: absolute; inset: 0; pointer-events: auto; touch-action: none;
+  background: transparent;
+}
+.tkey, .tact {
+  pointer-events: auto; touch-action: none; position: relative;
+  border: 1px solid rgba(255,255,255,.38);
+  background: rgba(15,15,18,.42);
+  color: #fff; border-radius: 10px;
+  font-size: 13px; font-weight: 600; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25);
+}
+.tkey.active, .tact.active { background: rgba(255,255,255,.42); color: #000; }
+.tkey small { font-size: 9px; opacity: .8; display: block; margin-top: 2px; }
+
+#tpad-left {
+  position: absolute; left: calc(14px + env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid; grid-template-areas: ". up ." "left down right";
+  grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(2, 46px);
+  gap: 4px; pointer-events: none;
+}
+#tpad-left .tkey { width: 50px; height: 46px; font-size: 17px; }
+#tpad-left [data-code="KeyW"] { grid-area: up; }
+#tpad-left [data-code="KeyA"] { grid-area: left; }
+#tpad-left [data-code="KeyS"] { grid-area: down; }
+#tpad-left [data-code="KeyD"] { grid-area: right; }
+
+#tpad-mid {
+  position: absolute; left: calc(186px + env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+}
+#tpad-mid .tkey { width: 48px; height: 34px; font-size: 11px; }
+
+#tpad-right {
+  position: absolute; right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(3, 42px);
+  grid-auto-rows: 36px; gap: 4px; justify-content: end; pointer-events: none;
+}
+#tpad-right .tkey { width: 42px; height: 36px; font-size: 11px; }
+
+#tpad-fire {
+  position: absolute; right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(148px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+#tpad-fire .tact { width: 74px; height: 54px; border-radius: 27px; font-size: 14px; background: rgba(130,18,18,.5); }
+#tpad-fire .tact.alt { height: 42px; font-size: 12px; background: rgba(20,20,24,.5); }
+
+#tpad-settings {
+  position: absolute; top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  display: flex; gap: 4px; pointer-events: none;
+}
+#tpad-settings button {
+  pointer-events: auto; touch-action: none;
+  width: 34px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(15,15,18,.5); color: #fff; font-size: 12px;
+}
+#touch-panel {
+  position: absolute; top: calc(42px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  width: 172px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(12,12,14,.88); color: #fff; font-size: 12px;
+  pointer-events: auto; display: none;
+}
+#touch-panel.open { display: block; }
+#touch-panel label { display: block; margin: 4px 0; }
+#touch-panel input[type=range] { width: 100%; }
+#touch-root.hidden-pads .tkey, #touch-root.hidden-pads .tact { opacity: 0; }
