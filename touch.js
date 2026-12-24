@@ -165,6 +165,12 @@
 
       '<div id="touch-panel">',
       '  <label>视角灵敏度 <b id="sens-val">1.8</b><input id="sens-range" type="range" min="0.5" max="4" step="0.1" value="1.8"></label>',
+      '  <label>渲染清晰度 <select id="dpr-sel" style="margin-left:6px">',
+      '    <option value="device">设备(native)</option>',
+      '    <option value="1">1x</option>',
+      '    <option value="2">2x</option>',
+      '    <option value="3">3x</option>',
+      '  </select></label>',
       '  <div>左半屏拖动 = 转动视角 / 轻点 = 攻击</div>',
       '  <div>左下方 WASD、跑、跳、蹲；右下方功能键</div>',
       '</div>'
@@ -233,6 +239,19 @@
       sensVal.textContent = sensitivity.toFixed(1);
     });
     panel.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    var dprSel = document.getElementById('dpr-sel');
+    if (dprSel) {
+      var md = /[?&]dpr=([0-9.]+)/.exec(location.search);
+      dprSel.value = md ? md[1] : 'device';
+      dprSel.addEventListener('change', function () {
+        var v = dprSel.value;
+        var u = location.href.replace(/([?&])dpr=[^&]*/g, '').replace(/[?&]$/, '');
+        if (v !== 'device') {
+          u += (u.indexOf('?') >= 0 ? '&' : '?') + 'dpr=' + v;
+        }
+        location.href = u;
+      });
+    }
 
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
