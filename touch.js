@@ -62,8 +62,8 @@
     if (!canvasEl) return;
     opt = opt || {};
     var rect = canvasEl.getBoundingClientRect();
-    var cx = rect.left + rect.width / 2;
-    var cy = rect.top + rect.height / 2;
+    var cx = (opt.clientX !== undefined) ? opt.clientX : (rect.left + rect.width / 2);
+    var cy = (opt.clientY !== undefined) ? opt.clientY : (rect.top + rect.height / 2);
     var ev;
     try {
       ev = new MouseEvent(type, {
@@ -85,6 +85,15 @@
   function fireDown(button) { mouseEvent('mousedown', { button: button, buttons: button === 2 ? 2 : 1 }); }
   function fireUp(button) { mouseEvent('mouseup', { button: button, buttons: 0 }); }
   function tapFire(button) { fireDown(button); setTimeout(function () { fireUp(button); }, 70); }
+
+  // tap at a concrete screen position (for menus / uGUI buttons)
+  function tapAt(button, x, y) {
+    mouseEvent('mousemove', { clientX: x, clientY: y, mx: 0, my: 0, button: 0, buttons: 0 });
+    mouseEvent('mousedown', { clientX: x, clientY: y, button: button, buttons: button === 2 ? 2 : 1 });
+    setTimeout(function () {
+      mouseEvent('mouseup', { clientX: x, clientY: y, button: button, buttons: 0 });
+    }, 70);
+  }
 
   function holdButton(el, down, up) {
     var pid = null;
@@ -184,9 +193,7 @@
       lookPid = e.pointerId;
       lastX = e.clientX; lastY = e.clientY; moved = 0; downT = Date.now();
       try { look.setPointerCapture(lookPid); } catch (err) {}
-      if (canvasEl && canvasEl.requestPointerLock && document.pointerLockElement !== canvasEl) {
-        try { canvasEl.requestPointerLock(); } catch (err) {}
-      }
+      mouseEvent('mousemove', { clientX: e.clientX, clientY: e.clientY, mx: 0, my: 0, button: 0, buttons: 0 });
       e.preventDefault();
     });
     look.addEventListener('pointermove', function (e) {
@@ -196,14 +203,14 @@
       lastX = e.clientX; lastY = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
       if (dx !== 0 || dy !== 0) {
-        mouseEvent('mousemove', { mx: dx, my: dy, button: 0, buttons: 1 });
+        mouseEvent('mousemove', { clientX: e.clientX, clientY: e.clientY, mx: dx, my: dy, button: 0, buttons: 1 });
       }
       e.preventDefault();
     });
     function lookEnd(e) {
       if (e.pointerId !== lookPid) return;
       lookPid = null;
-      if (moved < 14 && Date.now() - downT < 400) tapFire(0);
+      if (moved < 14 && Date.now() - downT < 400) tapAt(0, e.clientX, e.clientY);
       e.preventDefault();
     }
     look.addEventListener('pointerup', lookEnd);
