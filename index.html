@@ -9,7 +9,7 @@
     <title>Greymeat</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <link rel="stylesheet" href="touch.css?v=3">
+    <link rel="stylesheet" href="touch.css?v=4">
 
     <style>
         html, body {
@@ -125,7 +125,13 @@
             productName: "Greymeat",
             productVersion: "1.0",
             showBanner: unityShowBanner,
-            matchWebGLToCanvasSize: true
+            matchWebGLToCanvasSize: true,
+            devicePixelRatio: (function () {
+                var m = /[?&]dpr=([0-9.]+)/.exec(location.search);
+                var d = m ? parseFloat(m[1]) : Math.min(window.devicePixelRatio || 2, 3);
+                if (!isFinite(d) || d <= 0) d = 1;
+                return Math.min(Math.max(d, 1), 3);
+            })()
         };
 
         if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -155,6 +161,6 @@
 
         document.body.appendChild(script);
     </script>
-    <script src="touch.js?v=3"></script>
+    <script src="touch.js?v=4"></script>
 </body>
 </html>
