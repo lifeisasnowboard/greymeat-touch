@@ -21,6 +21,7 @@ jobs:
           git clone --depth 1 https://github.com/Nawsif/greymeatrip.git /tmp/rip
           mkdir -p _site
           cp index.html touch.js touch.css _site/
+          cp *.alf _site/ 2>/dev/null || true
           cp -R /tmp/rip/Build _site/Build
           cp -R /tmp/rip/TemplateData _site/TemplateData
           touch _site/.nojekyll
